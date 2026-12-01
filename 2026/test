@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+newest="$(ls d*.py | grep -Eo 'd([0-9]+)\.py' | grep -Eo '[0-9]+' | sort -n | tail -n 1 | awk '{printf "%02d\n", $1}')"
+day="${1:-${newest}}"
+echo "[*] Python"
+pytest --mypy "d${day}.py" "d${day}_test.py"
+echo "[*] Lean"
+lake build "D${day}" >/dev/null
+LEAN_PATH=.lake/build/lib/lean lean "D${day}Test.lean"

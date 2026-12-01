@@ -18,6 +18,9 @@ in pkgs.mkShell {
     # Golang
     go
 
+    # Lean
+    lean4
+
     # OCaml
     ocamlPackages.ocaml
     ocamlPackages.containers
