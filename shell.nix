@@ -6,6 +6,7 @@ let
 in pkgs.mkShell {
   name = "aoc";
   venvDir = "./venv";
+  dontDetectOcamlConflicts = true;
   nativeBuildInputs = with pkgs; [
     cargo
     gcc
@@ -31,7 +32,7 @@ in pkgs.mkShell {
     ocamlPackages.odoc
     ocamlPackages.utop
     ocamlPackages.zarith
-    ocamlformat
+    ocamlPackages.ocamlformat
 
     # Python
     py.numpy
@@ -53,7 +54,7 @@ in pkgs.mkShell {
     # Zig
     zig
   ];
-  postEnvCreation = ''
+  postVenvCreation = ''
     pip install -r requirements.txt
   '';
 
