@@ -34,7 +34,6 @@ class Solution:
         return dist, pos
 
 
-
 if __name__ == "__main__":
     with open(f"./inputs/{Solution.key}.txt", "r") as fh:
         input = fh.read().strip()

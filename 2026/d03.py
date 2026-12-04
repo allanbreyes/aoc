@@ -8,14 +8,10 @@ class Solution:
         self.input = self.parse(input)
 
     def part_one(self) -> int:
-        return self.count(
-            lambda p1, p2: p2[0] == p1[0] and p2[1] > p1[1]
-        )
+        return self.count(lambda p1, p2: p2[0] == p1[0] and p2[1] > p1[1])
 
     def part_two(self) -> int:
-        return self.count(
-            lambda p1, p2: p2[0] > p1[0] and p2[1] >= p1[1]
-        )
+        return self.count(lambda p1, p2: p2[0] > p1[0] and p2[1] >= p1[1])
 
     def count(
         self, validate: Callable[[tuple[int, int], tuple[int, int]], bool]
