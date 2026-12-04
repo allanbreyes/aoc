@@ -9,3 +9,6 @@ name = "D01"
 
 [[lean_lib]]
 name = "D02"
+
+[[lean_lib]]
+name = "D03"
