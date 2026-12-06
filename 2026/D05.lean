@@ -9,7 +9,7 @@ def parseButtons (input : String) : List String :=
     (fun s => s != "")
 
 def press (button : String) (value : Nat) : Nat :=
-  let label := toString ((button.drop 1).dropRight 1)
+  let label := toString ((button.drop 1).dropEnd 1)
   if label.startsWith "*" then value * (toString (label.drop 1)).toNat!
   else if label.startsWith "/" then value / (toString (label.drop 1)).toNat!
   else if (label.splitOn "->").length == 2 then
@@ -17,7 +17,7 @@ def press (button : String) (value : Nat) : Nat :=
     | [a, b] => ((toString value).replace a b).toNat!
     | _ => panic! "invalid button"
   else if label == "oct" then
-    (String.mk (Nat.toDigits 8 value)).toNat!
+    (String.ofList (Nat.toDigits 8 value)).toNat!
   else if label == "bksp" then value / 10
   else match label.toNat? with
     | some n => value * (10 ^ label.length) + n
