@@ -18,3 +18,6 @@ name = "D04"
 
 [[lean_lib]]
 name = "D05"
+
+[[lean_lib]]
+name = "D06"
