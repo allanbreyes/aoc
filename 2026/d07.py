@@ -19,7 +19,9 @@ class Solution:
         i = self.index[label]
         return round(self.x[i]), round(self.y[i])
 
-    def parse(self, input: str) ->  tuple[dict[str, int], np.ndarray, np.ndarray, np.ndarray]:
+    def parse(
+        self, input: str
+    ) -> tuple[dict[str, int], np.ndarray, np.ndarray, np.ndarray]:
         rows: list[tuple[str, dict[str, float], int, int]] = []
         for line in input.splitlines():
             match line.split():
