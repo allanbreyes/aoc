@@ -36,3 +36,6 @@ name = "D10"
 
 [[lean_lib]]
 name = "D11"
+
+[[lean_lib]]
+name = "D12"
